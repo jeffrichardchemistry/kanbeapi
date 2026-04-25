@@ -1,0 +1,26 @@
+[
+  {
+    "title": "[AGENT] Implementar melhoria de formulario",
+    "description": "Aplicar melhoria end-to-end no formulario principal, incluindo validacao, persistencia e ajustes de UX.",
+    "assignee_name": "Nome do responsavel",
+    "client_label": "Nome do cliente",
+    "priority": "Media",
+    "task_size": "P",
+    "subtasks": [
+      "Validar comportamento no frontend",
+      {"title": "Revisar persistencia no backend", "kind": "codereview", "size": "P"}
+    ]
+  },
+  {
+    "title": "[AGENT] Ajustar ordem de campos na tabela principal",
+    "description": "Reordenar colunas para melhorar leitura e navegacao no fluxo de preenchimento.",
+    "priority": "Media",
+    "task_size": "P"
+  },
+  {
+    "title": "[AGENT] Corrigir cabecalho dinamico de tabela",
+    "description": "Ajustar calculo de cabecalho para refletir dinamicamente o total de colunas configuradas.",
+    "priority": "Media",
+    "task_size": "P"
+  }
+]

@@ -1,0 +1,78 @@
+kanbe:
+  # URL base da API Kanbe
+  base_url: "https://kanbe.tech"
+
+  # Prefixo da API (evita duplicar /api/v1 em scripts)
+  api_base_path: "/api/v1"
+
+  # Chave da API (nao comitar valor real)
+  api_key: "knb_KEY"
+
+  # Timeout padrao das requisicoes HTTP
+  request_timeout_seconds: 20
+
+  # User-Agent padrao para chamadas de automacao
+  user_agent: "Kanbe-API-Agent/1.0"
+
+  # IMPORTANTE: definir o board alvo antes de usar (ex.: 3)
+  default_board_id: null
+
+  # Coluna padrao onde novas tasks serao criadas (opcional)
+  default_column_id: null
+
+agent:
+  # Prefixo para titulos criados pelo agente
+  task_title_prefix: "[AGENT]"
+
+  # Comportamento de atualizacao
+  update_existing_tasks: true
+  create_subtasks: true
+  close_task_when_all_subtasks_done: true
+
+task_defaults:
+  # Instrucao de referencia para o agente na hora de montar payload de task
+  instruction_text: "Criar tarefa completa com descricao detalhada (o que foi feito ou o que precisa ser feito), preenchendo responsavel, cliente, prioridade, produto, esforco, data de inicio e data de entrega sempre que disponivel."
+
+  # Campos com entrada humana. Se null, o agente nao envia no payload.
+  assignee_name: null
+  client_label: null
+  client_color: null
+
+  # Campos decididos pela IA: use "auto" para inferir, valor fixo para forcar,
+  # ou null para nao preencher.
+  priority: "auto"
+  priority_color: null
+  product_label: null
+  product_color: null
+  task_size: "auto"
+  start_date: "auto"
+  due_date: "auto"
+  description_default: null
+
+  # Subtasks
+  create_subtasks_when_needed: true
+  default_subtask_kind: "auto"
+  default_subtask_size: "auto"
+
+sync:
+  # Tamanho de lote para escrita
+  batch_size: 10
+
+  # Retry em erros temporarios (429/5xx)
+  retry_attempts: 3
+  backoff_seconds: 1.5
+
+  # Se true, apenas mostra o plano sem enviar escrita na API
+  dry_run: false
+
+filters:
+  # Opcional: limitar boards permitidos para este agente
+  # Deixe lista vazia para nao filtrar
+  allowed_board_ids: []
+
+  # Opcional: status aceitos no fluxo local
+  allowed_status:
+    - open
+    - in_progress
+    - blocked
+    - done
